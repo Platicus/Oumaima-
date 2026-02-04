@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Oumaima</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fff0f3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        #main-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 75, 110, 0.2);
+            max-width: 400px;
+            width: 85%;
+            z-index: 5;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 2rem;
+            font-size: 1.6rem;
+            line-height: 1.4;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+            height: 60px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #yes-btn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #no-btn {
+            background-color: #adb5bd;
+            color: white;
+            position: absolute;
+            transition: 0.1s ease;
+        }
+
+        #success-content {
+            display: none;
+        }
+
+        #success-content img {
+            width: 100%;
+            border-radius: 20px;
+            margin-top: 1.5rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .love-text {
+            font-size: 1.5rem;
+            color: #ff4d6d;
+            font-weight: bold;
+            line-height: 1.3;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-container">
+        <div id="question-content">
+            <h1>Oumaima, will you be my Valentine? ❤️</h1>
+            <div class="buttons">
+                <button id="yes-btn">Yes</button>
+                <button id="no-btn">No</button>
+            </div>
+        </div>
+
+        <div id="success-content">
+            <div class="love-text">Knew you'd say yes!! <br> I love you my princess 😘</div>
+            <img src="us.jpg" alt="Us">
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const questionContent = document.getElementById('question-content');
+        const successContent = document.getElementById('success-content');
+
+        const moveButton = (e) => {
+            // Prevent accidental clicks on mobile
+            if(e) e.preventDefault();
+            
+            // Calculate random position within the visible screen area
+            const padding = 50;
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - padding);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - padding);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${Math.max(padding, x)}px`;
+            noBtn.style.top = `${Math.max(padding, y)}px`;
+        };
+
+        // Standard desktop hover
+        noBtn.addEventListener('mouseover', moveButton);
+        
+        // Mobile touch support
+        noBtn.addEventListener('touchstart', moveButton);
+
+        // Click logic for the Yes button
+        yesBtn.addEventListener('click', () => {
+            questionContent.style.display = 'none';
+            successContent.style.display = 'block';
+            noBtn.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
